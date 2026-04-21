@@ -1,0 +1,32 @@
+{
+  "base_symptoms": [
+    "Fever",
+    "Cough",
+    "Shortness_of_Breath",
+    "Chest_Pain",
+    "Wheezing",
+    "Fatigue",
+    "Sore_Throat",
+    "Runny_Nose",
+    "Loss_of_Smell",
+    "Persistent_Cough"
+  ],
+  "engineered_features": [
+    "symptom_count",
+    "severity_score",
+    "has_fever_and_cough",
+    "upper_respiratory",
+    "lower_respiratory",
+    "covid_signature"
+  ],
+  "diseases": [
+    "Pneumonia",
+    "Influenza",
+    "Asthma",
+    "COVID-19",
+    "Bronchitis",
+    "Tuberculosis",
+    "Common Cold"
+  ],
+  "total_base_features": 10
+}

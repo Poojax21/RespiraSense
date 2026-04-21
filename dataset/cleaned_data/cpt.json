@@ -1,0 +1,119 @@
+{
+  "diseases": [
+    "Pneumonia",
+    "Influenza",
+    "Asthma",
+    "COVID-19",
+    "Bronchitis",
+    "Tuberculosis",
+    "Common Cold"
+  ],
+  "symptoms": [
+    "Fever",
+    "Cough",
+    "Shortness_of_Breath",
+    "Chest_Pain",
+    "Wheezing",
+    "Fatigue",
+    "Sore_Throat",
+    "Runny_Nose",
+    "Loss_of_Smell",
+    "Persistent_Cough"
+  ],
+  "cpt": {
+    "Pneumonia": {
+      "Fever": 0.7167,
+      "Cough": 0.6833,
+      "Shortness_of_Breath": 0.8167,
+      "Chest_Pain": 0.65,
+      "Wheezing": 0.3,
+      "Fatigue": 0.6333,
+      "Sore_Throat": 0.2333,
+      "Runny_Nose": 0.1167,
+      "Loss_of_Smell": 0.15,
+      "Persistent_Cough": 0.5667
+    },
+    "Influenza": {
+      "Fever": 0.8642,
+      "Cough": 0.7901,
+      "Shortness_of_Breath": 0.3827,
+      "Chest_Pain": 0.321,
+      "Wheezing": 0.2469,
+      "Fatigue": 0.7407,
+      "Sore_Throat": 0.642,
+      "Runny_Nose": 0.5802,
+      "Loss_of_Smell": 0.2469,
+      "Persistent_Cough": 0.358
+    },
+    "Asthma": {
+      "Fever": 0.3269,
+      "Cough": 0.6538,
+      "Shortness_of_Breath": 0.7885,
+      "Chest_Pain": 0.4038,
+      "Wheezing": 0.8462,
+      "Fatigue": 0.6154,
+      "Sore_Throat": 0.1154,
+      "Runny_Nose": 0.25,
+      "Loss_of_Smell": 0.1154,
+      "Persistent_Cough": 0.7115
+    },
+    "COVID-19": {
+      "Fever": 0.6709,
+      "Cough": 0.6329,
+      "Shortness_of_Breath": 0.6329,
+      "Chest_Pain": 0.4051,
+      "Wheezing": 0.1899,
+      "Fatigue": 0.7089,
+      "Sore_Throat": 0.4937,
+      "Runny_Nose": 0.3038,
+      "Loss_of_Smell": 0.8101,
+      "Persistent_Cough": 0.5316
+    },
+    "Bronchitis": {
+      "Fever": 0.5052,
+      "Cough": 0.8144,
+      "Shortness_of_Breath": 0.5773,
+      "Chest_Pain": 0.4948,
+      "Wheezing": 0.5979,
+      "Fatigue": 0.6082,
+      "Sore_Throat": 0.4021,
+      "Runny_Nose": 0.3093,
+      "Loss_of_Smell": 0.134,
+      "Persistent_Cough": 0.7835
+    },
+    "Tuberculosis": {
+      "Fever": 0.7297,
+      "Cough": 0.8378,
+      "Shortness_of_Breath": 0.6216,
+      "Chest_Pain": 0.5676,
+      "Wheezing": 0.2432,
+      "Fatigue": 0.7297,
+      "Sore_Throat": 0.2973,
+      "Runny_Nose": 0.2162,
+      "Loss_of_Smell": 0.1081,
+      "Persistent_Cough": 0.8649
+    },
+    "Common Cold": {
+      "Fever": 0.3671,
+      "Cough": 0.6329,
+      "Shortness_of_Breath": 0.1772,
+      "Chest_Pain": 0.1646,
+      "Wheezing": 0.1772,
+      "Fatigue": 0.5063,
+      "Sore_Throat": 0.7215,
+      "Runny_Nose": 0.8354,
+      "Loss_of_Smell": 0.3797,
+      "Persistent_Cough": 0.3797
+    }
+  },
+  "priors": {
+    "Pneumonia": 0.1231,
+    "Influenza": 0.1677,
+    "Asthma": 0.1062,
+    "COVID-19": 0.1635,
+    "Bronchitis": 0.2017,
+    "Tuberculosis": 0.0743,
+    "Common Cold": 0.1635
+  },
+  "description": "Conditional Probability Table learned from training data"
+}

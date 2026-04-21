@@ -1,0 +1,50 @@
+# ============================================================
+# requirements.txt — All Python Libraries Needed
+# ============================================================
+# Install all at once with:
+#   pip install -r requirements.txt
+# ============================================================
+
+# --- WEB FRAMEWORK ---
+fastapi==0.111.0          # The backend web framework
+uvicorn==0.30.1           # The server that runs FastAPI
+
+# --- DATA SCIENCE ---
+numpy==1.26.4             # Math operations
+pandas==2.2.2             # Data manipulation
+
+# --- AI / BAYESIAN NETWORK ---
+pgmpy==0.1.25             # Bayesian Networks
+networkx==3.3             # Graph theory
+scikit-learn==1.5.0       # Machine learning utilities
+
+# --- VISUALIZATION ---
+matplotlib==3.9.0         # Static charts
+plotly==5.22.0            # Interactive visualizations
+
+# --- DATABASE ---
+sqlalchemy==2.0.30        # ORM
+psycopg2-binary==2.9.9    # PostgreSQL driver
+pymongo                   # MongoDB driver
+
+# --- UTILITIES ---
+python-dotenv==1.0.1      # .env files
+python-jose==3.3.0        # JWT tokens
+passlib==1.7.4            # Password hashing
+bcrypt==4.1.3             # Secure encryption
+pydantic==2.7.1           # Data validation
+python-multipart==0.0.9   # File uploads
+
+# --- ML DEPENDENCIES (MULTIMODAL) ---
+torch
+torchvision
+librosa
+opencv-python
+Pillow
+scipy
+sounddevice
+soundfile
+
+# --- TESTING ---
+pytest==8.2.2
+httpx==0.27.0
