@@ -4,6 +4,8 @@
 # ═══════════════════════════════════════════════════════════════════════════════
 
 import os
+from dotenv import load_dotenv
+load_dotenv()
 import sys
 import uvicorn
 from contextlib import asynccontextmanager
@@ -21,6 +23,8 @@ if BASE_DIR not in sys.path:
 # ── Import routers ─────────────────────────────────────────────────────────────
 from backend.api.routes import router
 from backend.api.visualization_routes import viz_router
+from backend.api.auth_routes import router as auth_router
+from backend.api.profile_routes import router as profile_router
 
 # ══════════════════════════════════════════════════════════════════════════════
 #  Lifespan — replaces deprecated @app.on_event("startup")
@@ -117,15 +121,33 @@ def favicon():
 # ══════════════════════════════════════════════════════════════════════════════
 app.include_router(router)
 app.include_router(viz_router)
+app.include_router(auth_router, prefix="/auth", tags=["Auth"])
+app.include_router(profile_router, prefix="/profile", tags=["Profile"])
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  Run with uvicorn when executed directly:  python main.py
-# ══════════════════════════════════════════════════════════════════════════════
-if __name__ == "__main__":
-    uvicorn.run(
-        "main:app",
-        host="0.0.0.0",
-        port=8000,
-        reload=True,           # auto-reload on file changes (dev mode)
-        reload_dirs=[BASE_DIR],
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from fastapi import Request
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    print(f"Validation Error for {request.method} {request.url}")
+    print(f"Body: {await request.body()}")
+    print(f"Errors: {exc.errors()}")
+    return JSONResponse(
+        status_code=422,
+        content={"detail": exc.errors(), "body": exc.body},
     )
+
+if __name__ == "__main__":
+    print("Starting RespiraSense AI server...")
+    try:
+        uvicorn.run(
+            app,
+            host="127.0.0.1",
+            port=8000,
+            reload=False,          # disable reload for testing
+        )
+    except Exception as e:
+        print(f"Server failed to start: {e}")
+        import traceback
+        traceback.print_exc()

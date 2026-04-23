@@ -64,6 +64,8 @@ class BayesianEngine:
         if profile.get('season') == "Winter":
             risk_multipliers[1] *= 1.6  # Flu Season
             risk_multipliers[3] *= 1.2  # COVID overlap
+        elif profile.get('season') == "Summer":
+            risk_multipliers[2] *= 1.5  # Asthma risk ↑ due to heat, humidity, pollen
         elif profile.get('season') == "Monsoon":
             risk_multipliers[6] *= 1.5  # Common Cold ↑
 

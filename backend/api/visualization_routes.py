@@ -30,9 +30,14 @@ from ai_engine.bayesian_model.bayesian_engine import (
 from ai_engine.explainability.xai_module      import xai_module
 from ai_engine.logic_engine.rule_engine       import rule_engine
 
-# MongoDB
-from database.mongodb_connection import get_database
-from database.mongo_queries       import get_dashboard_stats
+# MongoDB (optional)
+try:
+    from database.mongodb_connection import get_database
+    from database.mongo_queries       import get_dashboard_stats
+    MONGODB_AVAILABLE = True
+except Exception as e:
+    print(f"MongoDB not available: {e}. Using fallback mode.")
+    MONGODB_AVAILABLE = False
 
 viz_router = APIRouter(prefix="/viz", tags=["Visualization"])
 

@@ -19,6 +19,7 @@ class UserCreate(BaseModel):
     name: str
     email: EmailStr
     password: str
+    role: str = "patient" # "patient" or "doctor"
 
 class UserLogin(BaseModel):
     """Data required to log in"""
@@ -27,13 +28,41 @@ class UserLogin(BaseModel):
 
 class UserResponse(BaseModel):
     """Returned user data"""
-    user_id: int
+    id: str
     name: str
     email: str
     role: str
 
     class Config:
         from_attributes = True
+
+class DoctorProfile(BaseModel):
+    user_id: str
+    specialization: str = ""
+    experience_years: int = 0
+    hospital: str = ""
+    notes: Optional[str] = None
+
+class PatientRecord(BaseModel):
+    user_id: str
+    name: str = ""
+    age: int = Field(default=30, ge=0, le=120)
+    gender: str = "Male"
+    is_smoker: bool = False
+    location_type: str = "Urban"
+    season: str = "Normal"
+    medical_history: Optional[str] = None
+
+class DiagnosisHistoryResponse(BaseModel):
+    id: str
+    patient_id: str
+    patient_name: str
+    timestamp: datetime
+    symptoms: List[str]
+    top_disease: str
+    confidence_score: float
+    risk_analysis: List[Dict] = []
+    emergency: Dict = {}
 
 
 # ============================================================
@@ -42,11 +71,11 @@ class UserResponse(BaseModel):
 
 class PatientProfile(BaseModel):
     """Personalized profile data for prior risk adjustment"""
-    age: int
+    age: int = Field(ge=0, le=120)
     gender: str          # "Male", "Female", "Other"
     is_smoker: bool = False
     location_type: str = "Urban" # "Urban", "Rural", "High Pollution"
-    season: str = "Normal"        # "Normal", "Winter/Flu Season", "Monsoon"
+    season: str = "Normal"        # "Normal", "Winter/Flu Season", "Summer", "Monsoon"
 
 class SymptomEntry(BaseModel):
     """A symptom with its onset timeline"""
@@ -55,9 +84,9 @@ class SymptomEntry(BaseModel):
 
 class SensorData(BaseModel):
     """Input from wearables or manual thermometers"""
-    spo2: Optional[float] = None        # Oxygen saturation %
-    heart_rate: Optional[float] = None  # Beats per minute
-    temperature: Optional[float] = None  # Celsius
+    spo2: Optional[float] = Field(default=None, ge=0, le=100)        # Oxygen saturation %
+    heart_rate: Optional[float] = Field(default=None, ge=30, le=300)  # Beats per minute
+    temperature: Optional[float] = Field(default=None, ge=30, le=45)  # Celsius
 
 class RiskAssessment(BaseModel):
     """Explains how profile features affected the diagnosis"""
@@ -81,6 +110,8 @@ class SymptomInfluence(BaseModel):
     symptom: str
     impact: float
     impact_pct: str
+    strength: str
+    direction: str
 
 class SymptomSimulation(BaseModel):
     """What-if simulation result for a symptom"""
@@ -93,11 +124,18 @@ class SymptomSimulation(BaseModel):
 
 class TriggeredRule(BaseModel):
     """Reasoning component: logic rules"""
+    rule_id: str
+    category: str
     conditions: List[str]
     conclusion: str
     confidence: float
+    weight: float
     matched: List[str]
     coverage: float
+    match_label: str
+    description: str
+    severity: str
+    excludes: List[str]
 
 class DifferentialComparison(BaseModel):
     """Compares top diseases across key features"""
@@ -119,7 +157,7 @@ class DiagnosisRequest(BaseModel):
     timeline: Optional[List[SymptomEntry]] = None
     profile: Optional[PatientProfile] = None
     sensors: Optional[SensorData] = None
-    user_id: Optional[int] = None
+    user_id: Optional[str] = None
 
 class DiagnosisResponse(BaseModel):
     """
@@ -192,3 +230,20 @@ class NetworkEdge(BaseModel):
 class NetworkResponse(BaseModel):
     nodes: List[NetworkNode]
     edges: List[NetworkEdge]
+
+# ============================================================
+# LLM CHATBOT SCHEMAS
+# ============================================================
+
+class ChatMessage(BaseModel):
+    role: str
+    content: str
+
+class ChatRequest(BaseModel):
+    messages: List[ChatMessage]
+    symptoms: List[str]
+    profile: Optional[PatientProfile] = None
+
+class ChatResponse(BaseModel):
+    reply: str
+
